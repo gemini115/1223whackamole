@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SEL × 禮貌原則 語用打地鼠(卡通版)</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#3e2723;--dirt:#8d6e63;--cream:#fff8e1}
+body{margin:0;min-height:100vh;font-family:"Noto Sans TC","Microsoft JhengHei","Baloo 2",sans-serif;color:var(--ink);
+  background:linear-gradient(#bfe9ff 0%,#e8f8ff 60%,#fff 100%);display:flex;justify-content:center;padding:14px}
+body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:70px;z-index:-1;
+  background:radial-gradient(circle at 10% 100%,#7cb342 60%,transparent 61%) 0 0/120px 70px repeat-x,#7cb342}
+#app{width:100%;max-width:780px;background:#fff;border:4px solid var(--ink);border-radius:28px;box-shadow:8px 8px 0 var(--ink);padding:18px 20px 22px;position:relative}
+.head{display:flex;align-items:center;gap:12px;justify-content:center}
+.head svg{width:84px;height:84px;flex:none;animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-3deg)}}
+h1{font-size:1.5rem;margin:0;text-align:center;color:var(--ink);text-shadow:3px 3px 0 #ffd54f;letter-spacing:1px}
+.sub{text-align:center;font-size:.92rem;margin:8px 0 16px;background:#fff3c4;border:3px solid var(--ink);border-radius:999px;padding:6px 14px;display:inline-block;width:100%}
+.hidden{display:none!important}
+.btn{font-family:inherit;font-size:1rem;font-weight:bold;color:var(--ink);background:#ffe082;border:3px solid var(--ink);border-radius:14px;padding:8px 16px;cursor:pointer;box-shadow:0 5px 0 var(--ink);margin:6px 4px;transition:transform .05s,box-shadow .05s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.btn.blue{background:#b3e5fc}.btn.pink{background:#f8bbd0}
+/* 速度選項 */
+.speed{background:#fff;border:3px solid var(--ink);border-radius:20px;padding:12px 14px;margin-bottom:14px;box-shadow:0 4px 0 var(--ink)}
+.speed .title{font-weight:bold;margin-bottom:8px}
+.speed .title small{font-weight:normal;color:#6d4c41}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.seg button{font-family:inherit;font-size:.98rem;font-weight:bold;color:var(--ink);background:#f5f5f5;border:3px solid var(--ink);border-radius:14px;padding:8px 6px;cursor:pointer;box-shadow:0 4px 0 var(--ink);transition:transform .05s,box-shadow .05s}
+.seg button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.seg button.on{background:#ffe082}
+.seg button small{display:block;font-weight:normal;font-size:.78rem;margin-top:2px}
+/* 選單卡片 */
+.menu{display:grid;gap:14px}
+.lvl{display:flex;gap:12px;align-items:center;text-align:left;font-family:inherit;color:var(--ink);border:3px solid var(--ink);border-radius:20px;padding:14px;cursor:pointer;box-shadow:0 6px 0 var(--ink);background-color:var(--cream);background-image:var(--pat);background-size:90px 90px;transition:transform .05s,box-shadow .05s}
+.lvl:active{transform:translateY(5px);box-shadow:0 1px 0 var(--ink)}
+.lvl .ic{font-size:2.2rem;flex:none}
+.lvl b{font-size:1.15rem;display:block;margin-bottom:4px}
+.lvl span{font-size:.9rem;line-height:1.55;background:rgba(255,255,255,.85);border-radius:10px;padding:2px 6px;display:inline-block}
+.lv-low{background-color:#c8f7c5}.lv-mid{background-color:#bde4ff}.lv-high{background-color:#ffd6a5}
+.rules{margin-top:16px;background:#fff3e0;border:3px dashed var(--ink);border-radius:18px;padding:12px 16px;font-size:.92rem;line-height:1.7}
+/* 遊戲 HUD */
+.hud{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-weight:bold;margin-bottom:10px}
+.pill{background:#fff;border:3px solid var(--ink);border-radius:999px;padding:4px 12px;box-shadow:0 3px 0 var(--ink)}
+.note{font-size:.85rem;background:#e8f5e9;border:3px solid var(--ink);border-radius:14px;padding:6px 10px;margin-bottom:10px}
+.scene{background:#fffde7;border:4px solid var(--ink);border-radius:22px;padding:14px 16px;min-height:70px;font-size:1.08rem;line-height:1.7;box-shadow:4px 4px 0 var(--ink);position:relative}
+.scene::before{content:"📢";position:absolute;top:-16px;left:14px;background:#fff;border:3px solid var(--ink);border-radius:50%;width:32px;height:32px;line-height:26px;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.hole{position:relative;height:160px;overflow:hidden;border-radius:16px;background:linear-gradient(#a5d6a7 0 18%,transparent 18%)}
+.hole::before{content:"";position:absolute;left:8%;right:8%;bottom:-18px;height:52px;background:radial-gradient(ellipse at 50% 30%,#a1887f,var(--dirt) 60%,#5d4037);border:3px solid var(--ink);border-radius:50%;z-index:0}
+.mole{position:absolute;bottom:18px;left:5%;width:90%;min-height:72px;z-index:1;font-family:inherit;font-size:.9rem;line-height:1.4;font-weight:bold;color:var(--ink);
+  padding:8px 8px 8px;border:3px solid var(--ink);border-radius:18px;cursor:pointer;background-color:var(--cream);background-image:var(--pat);background-size:70px 70px;
+  box-shadow:0 5px 0 var(--ink);transform:translateY(150%);transition:transform .22s cubic-bezier(.3,1.6,.6,1)}
+.mole.up{transform:translateY(0)}
+.mole.hit-good{background-color:#a5d6a7;animation:wiggle .4s}
+.mole.hit-bad{background-color:#ef9a9a;animation:shake .4s}
+@keyframes wiggle{25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+@keyframes shake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+.fb{min-height:60px;margin-top:14px;border:3px solid var(--ink);border-radius:18px;padding:12px 14px;font-size:.96rem;line-height:1.7;background:#fff}
+.fb.good{background:#e8f5e9}.fb.bad{background:#ffebee}
+.foot{text-align:center;margin-top:10px}
+/* 結果 */
+.overlay{position:fixed;inset:0;background:rgba(62,39,35,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:9}
+.card{background:#fff;border:4px solid var(--ink);border-radius:26px;box-shadow:8px 8px 0 var(--ink);padding:24px;max-width:440px;text-align:center}
+.card h2{margin:0 0 8px;font-size:1.6rem}
+.card p{line-height:1.8}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="head">
+    <svg viewBox="0 0 120 120" aria-hidden="true">
+      <ellipse cx="60" cy="110" rx="46" ry="8" fill="#5d4037" opacity=".25"/>
+      <circle cx="60" cy="66" r="40" fill="#a1887f" stroke="#3e2723" stroke-width="4"/>
+      <circle cx="30" cy="36" r="13" fill="#a1887f" stroke="#3e2723" stroke-width="4"/>
+      <circle cx="90" cy="36" r="13" fill="#a1887f" stroke="#3e2723" stroke-width="4"/>
+      <circle cx="30" cy="36" r="6" fill="#f8bbd0"/><circle cx="90" cy="36" r="6" fill="#f8bbd0"/>
+      <ellipse cx="60" cy="50" rx="30" ry="22" fill="#ffe0b2" stroke="#3e2723" stroke-width="3"/>
+      <circle cx="46" cy="54" r="5" fill="#3e2723"/><circle cx="74" cy="54" r="5" fill="#3e2723"/>
+      <circle cx="48" cy="52" r="1.8" fill="#fff"/><circle cx="76" cy="52" r="1.8" fill="#fff"/>
+      <ellipse cx="60" cy="63" rx="6" ry="4.5" fill="#f06292" stroke="#3e2723" stroke-width="2"/>
+      <path d="M56 70 Q60 75 64 70" fill="none" stroke="#3e2723" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M40 63 L22 58 M40 67 L22 70 M80 63 L98 58 M80 67 L98 70" stroke="#3e2723" stroke-width="2" stroke-linecap="round"/>
+      <rect x="44" y="96" width="32" height="10" rx="4" fill="#fff" stroke="#3e2723" stroke-width="3"/>
+      <rect x="54" y="92" width="12" height="8" fill="#fff"/>
+    </svg>
+    <div>
+      <h1>SEL × 禮貌原則 語用打地鼠</h1>
+      <div class="sub">看情境、找最好的說法!打中正確的地鼠 +1,打到不當說法會失去一顆愛心 ❤️</div>
+    </div>
+  </div>
+
+  <div id="menu">
+    <div class="speed">
+      <div class="title">🐹 地鼠速度 <small>(開始前選擇,可隨時回選單更改)</small></div>
+      <div class="seg" id="speedSeg">
+        <button type="button" data-sp="slow" onclick="setSpeed('slow')">🐢 慢速<small>出現慢、停留久</small></button>
+        <button type="button" data-sp="normal" class="on" onclick="setSpeed('normal')">🐇 標準<small>預設節奏</small></button>
+        <button type="button" data-sp="fast" onclick="setSpeed('fast')">⚡ 快速<small>出現快、停留短</small></button>
+      </div>
+    </div>
+    <div class="menu">
+      <button class="lvl lv-low" style="--pat:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Ccircle cx='45' cy='50' r='20' fill='%238d6e63' opacity='.16'/%3E%3Ccircle cx='30' cy='30' r='8' fill='%238d6e63' opacity='.16'/%3E%3Ccircle cx='60' cy='30' r='8' fill='%238d6e63' opacity='.16'/%3E%3C/svg%3E&quot;)" onclick="startLevel('low')"><div class="ic">🌱</div><div><b>低年級(1–2 年級)</b><span>主題:認感受、先問再說、簡單感謝與借物。練習 SEL「自我覺察、自我管理、社會覺察」,語用「得體、讚譽、同情」。目標 6 題。</span></div></button>
+      <button class="lvl lv-mid" style="--pat:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Ccircle cx='45' cy='50' r='20' fill='%238d6e63' opacity='.16'/%3E%3Ccircle cx='30' cy='30' r='8' fill='%238d6e63' opacity='.16'/%3E%3Ccircle cx='60' cy='30' r='8' fill='%238d6e63' opacity='.16'/%3E%3C/svg%3E&quot;)" onclick="startLevel('mid')"><div class="ic">🌿</div><div><b>中年級(3–4 年級)</b><span>主題:換位思考、協商分工、接受婉拒、承認錯誤。練習 SEL「人際技巧、負責任的決定」,語用「慷慨、一致、謙遜」。目標 8 題。</span></div></button>
+      <button class="lvl lv-high" style="--pat:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Ccircle cx='45' cy='50' r='20' fill='%238d6e63' opacity='.16'/%3E%3Ccircle cx='30' cy='30' r='8' fill='%238d6e63' opacity='.16'/%3E%3Ccircle cx='60' cy='30' r='8' fill='%238d6e63' opacity='.16'/%3E%3C/svg%3E&quot;)" onclick="startLevel('high')"><div class="ic">🌳</div><div><b>高年級(5–6 年級)</b><span>主題:多元觀點、群組訊息修復、隱私與界線、替他人澄清。綜合 SEL 五大能力與六項語用準則。目標 10 題。</span></div></button>
+    </div>
+    <div class="rules">
+      <b>🎈 玩法說明</b><br>
+      1. 上方情境出現後,地鼠會從洞裡探出頭,每隻都是一句話。<br>
+      2. 找出最得體、最尊重、最清楚的說法,用力打下去!<br>
+      3. 打對 → 叮咚~ 亮起解說;打錯 → 咻~咚! 扣一顆愛心;時間到沒打中 → 嗶嗶嗶 也扣一顆愛心。<br>
+      4. 愛心用完遊戲結束。低年級每關 6 題、中年級 8 題、高年級 10 題。
+    </div>
+  </div>
+
+  <div id="game" class="hidden">
+    <div class="hud">
+      <span class="pill" id="lvlName"></span>
+      <span class="pill">答對 <span id="cnt"></span></span>
+      <span class="pill" id="hearts"></span>
+      <span class="pill" id="spLabel"></span>
+      <button class="btn blue" id="muteBtn" onclick="toggleMute()">🔊 音效開</button>
+    </div>
+    <div class="note" id="note"></div>
+    <div class="scene" id="scene"></div>
+    <div class="grid" id="grid"></div>
+    <div class="fb" id="fb"></div>
+    <div class="foot"><button class="btn pink" onclick="backMenu()">🏠 回選單</button></div>
+  </div>
+
+  <div id="overlay" class="overlay hidden">
+    <div class="card">
+      <h2 id="resTitle"></h2>
+      <p id="resBody"></p>
+      <button class="btn" onclick="replay()">🔁 再玩一次</button>
+      <button class="btn pink" onclick="backMenu()">🏠 回選單</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const MOLE_PAT = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='70' height='70'%3E%3Ccircle cx='35' cy='40' r='15' fill='%238d6e63' opacity='.14'/%3E%3Ccircle cx='24' cy='26' r='6' fill='%238d6e63' opacity='.14'/%3E%3Ccircle cx='46' cy='26' r='6' fill='%238d6e63' opacity='.14'/%3E%3Ccircle cx='30' cy='38' r='1.8' fill='%23000' opacity='.2'/%3E%3Ccircle cx='40' cy='38' r='1.8' fill='%23000' opacity='.2'/%3E%3C/svg%3E\")";
+document.documentElement.style.setProperty('--pat', MOLE_PAT);
+
+/* ===== 速度設定 =====
+   k 為時間倍率:數字越大,地鼠出現間隔與停留時間越長 */
+const SPEEDS = {
+  slow:   { name: '慢速 🐢', k: 1.5 },
+  normal: { name: '標準 🐇', k: 1.0 },
+  fast:   { name: '快速 ⚡', k: 0.65 }
+};
+let SP = 'normal';
+function setSpeed(s) {
+  SP = s;
+  document.querySelectorAll('#speedSeg button').forEach(b => b.classList.toggle('on', b.dataset.sp === s));
+}
+// 依速度倍率計算實際毫秒數
+const tm = ms => Math.round(ms * SPEEDS[SP].k);
+
+/* ===== 音效(Web Audio 合成,不需外部檔案) ===== */
+let actx = null, muted = false;
+function ac() { if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === 'suspended') actx.resume(); return actx; }
+function tone(freq, start, dur, type = 'triangle', vol = 0.3, slideTo = null) {
+  const c = ac(), t0 = c.currentTime + start;
+  const o = c.createOscillator(), g = c.createGain();
+  o.type = type; o.frequency.setValueAtTime(freq, t0);
+  if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t0 + dur);
+  g.gain.setValueAtTime(vol, t0);
+  g.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
+  o.connect(g); g.connect(c.destination);
+  o.start(t0); o.stop(t0 + dur + 0.05);
+}
+// 答對:明亮上行的「叮咚叮~」
+function sfxGood() {
+  if (muted) return;
+  [523, 659, 784, 1046].forEach((f, i) => tone(f, i * 0.09, 0.28, 'triangle', 0.3));
+  tone(2093, 0.36, 0.35, 'sine', 0.12);
+}
+// 答錯:低沉下滑的「咻~咚!」
+function sfxBad() {
+  if (muted) return;
+  tone(420, 0, 0.32, 'sawtooth', 0.18, 110);
+  tone(90, 0.28, 0.22, 'square', 0.25, 50);
+}
+// 逾時:兩聲悶悶的「嗶、嗶」再降一音
+function sfxTimeout() {
+  if (muted) return;
+  tone(330, 0, 0.16, 'square', 0.14);
+  tone(330, 0.22, 0.16, 'square', 0.14);
+  tone(262, 0.44, 0.3, 'square', 0.12);
+}
+// 地鼠冒出:短促「啵」
+function sfxPop() {
+  if (muted) return;
+  tone(700, 0, 0.07, 'sine', 0.12, 900);
+}
+// 通關:勝利音
+function sfxWin() {
+  if (muted) return;
+  [392, 523, 659, 784, 659, 784, 1046].forEach((f, i) => tone(f, i * 0.12, 0.3, 'triangle', 0.3));
+}
+// 失敗:降半音哀鳴
+function sfxLose() {
+  if (muted) return;
+  [392, 370, 349, 330].forEach((f, i) => tone(f, i * 0.2, 0.35, 'sawtooth', 0.14));
+}
+function toggleMute() {
+  muted = !muted;
+  $('muteBtn').textContent = muted ? '🔇 音效關' : '🔊 音效開';
+}
+
+/* ===== 題庫 ===== */
+const LV = {
+  low: {
+    name: '低年級', emoji: '🌱', goal: 6, spawn: 1700, good: 4200, bad: 2800,
+    note: '練習:辨認感受、先問再說(SEL 社會覺察 × 同情準則、得體準則)',
+    items: [
+      { s: '同學的積木倒了,他低頭不說話。你想關心他,最適合說:', g: '你還好嗎?需要我幫忙嗎?', t: '社會覺察 × 同情準則:先詢問,不替對方下結論。',
+        b: [{ t: '你一定很生氣吧!', w: '替對方下結論,可能讓他更不舒服。' }, { t: '哈哈,積木倒掉好好笑!', w: '嘲笑他人會傷害對方的感受。' }] },
+      { s: '你正在玩積木,同學想直接拿走。你可以說:', g: '我還在玩,你可以等我玩完再拿嗎?', t: '自我管理 × 得體準則:清楚說出需要,也提出可以等待的方式。',
+        b: [{ t: '走開啦!我才不給你!', w: '語氣太強硬,關係容易變僵。' }, { t: '不管啦,拿去啦。', w: '一味讓步,沒有表達自己的需要。' }] },
+      { s: '同學幫你撿起掉在地上的書,你想表達感謝。最好說:', g: '謝謝你幫我撿書,你好細心!', t: '人際技巧 × 讚譽準則:具體說出感謝的原因。',
+        b: [{ t: '喔。', w: '太冷淡,對方會覺得幫忙沒有被在意。' }, { t: '書本應該要收好啦!', w: '指責的同時忽略了對方的善意。' }] },
+      { s: '你覺得很生氣,想先冷靜一下。可以說:', g: '我有點生氣,我先深呼吸一下再說。', t: '自我覺察 × 自我管理:先辨認感受,再照顧自己。',
+        b: [{ t: '我超生氣!你閉嘴!', w: '情緒直接爆發,容易傷到別人。' }, { t: '算了,我什麼都不說。', w: '把感受藏起來,別人也不知道你需要什麼。' }] },
+      { s: '朋友想借你的蠟筆,你還在用。比較好的說法是:', g: '我等一下用完再借你,好嗎?', t: '得體準則 × 慷慨準則:考量對方需要,也說出自己能做到的安排。',
+        b: [{ t: '不借!', w: '直接拒絕,沒有考慮對方的需要。' }, { t: '好啦,全部都給你啦。', w: '勉強答應,忽略了自己的需要。' }] },
+      { s: '你想邀請同學一起玩溜滑梯,但他好像在看書。你可以問:', g: '你現在方便嗎?想一起玩溜滑梯嗎?不方便也沒關係。', t: '社會覺察 × 得體準則:先確認狀況,並保留拒絕的空間。',
+        b: [{ t: '快點來啦!不然你就不是好朋友!', w: '帶有壓力的邀請,讓對方很難拒絕。' }, { t: '你怎麼都在看書?好無聊。', w: '評價對方的選擇,會讓對方覺得被否定。' }] }
+    ]
+  },
+  mid: {
+    name: '中年級', emoji: '🌿', goal: 8, spawn: 1400, good: 3600, bad: 2500,
+    note: '練習:換位思考、協商分工(SEL 人際技巧 × 慷慨/一致準則、同情準則)',
+    items: [
+      { s: '小組分工做海報,有人想畫圖,有人想寫字。你提議:', g: '我寫標題,你畫圖,我們再看看還需要誰幫忙?', t: '人際技巧 × 慷慨準則:提出具體分工,並詢問他人意願。',
+        b: [{ t: '我最會寫,你們都別寫了。', w: '獨攬工作,忽略同學的意願。' }, { t: '隨便啦,你們決定。', w: '沒有提出想法,協商也就停住了。' }] },
+      { s: '你想邀請同學假日去圖書館,但對方說想先休息。你回應:', g: '好,你先休息,謝謝你告訴我。下次有空再約!', t: '同情準則 × 得體準則:接受婉拒並表達體諒。',
+        b: [{ t: '你怎麼這麼掃興!', w: '責怪對方,之後的邀約會更困難。' }, { t: '那你以後都不要找我。', w: '以情緒施壓,不尊重對方的拒絕。' }] },
+      { s: '班上要選值日生,大家意見不同。你想表達不同看法:', g: '我和大家的想法不太一樣,我的理由是……你們覺得呢?', t: '一致準則 × 謙遜準則:先說理由並詢問他人,減少分歧。',
+        b: [{ t: '你們都錯了,我才對!', w: '直接否定他人,容易引發衝突。' }, { t: '反正我不想參加。', w: '放棄表達,也不利於找到共識。' }] },
+      { s: '你不小心弄壞了同學的剪刀,想道歉。最好說:', g: '對不起,我不小心弄壞了你的剪刀,我想一起想辦法修理或賠償。', t: '負責任的決定 × 同情準則:承認行為、表達歉意並提出補救。',
+        b: [{ t: '哎呀,又不是我故意的。', w: '為自己辯解,忽略了對方的感受。' }, { t: '不要生氣啦,小事而已。', w: '淡化對方的感受,也沒有實際補救。' }] },
+      { s: '同學上課答錯問題,全班都笑了。你想讓他好過一點,可以說:', g: '每個人都會有不確定的時候,你願意再想一想嗎?', t: '同情準則 × 讚譽準則:給予支持、鼓勵嘗試,不放大錯誤。',
+        b: [{ t: '答錯了喔,好丟臉。', w: '直接點出錯誤,讓人更不安。' }, { t: '你怎麼連這個都不會?', w: '責備式提問,讓對方感到羞辱。' }] },
+      { s: '你的作品得到老師稱讚,同學們都看著你。你回應:', g: '謝謝老師!這次我練習了很久,也謝謝同學給我的建議。', t: '謙遜準則 × 讚譽準則:接受肯定,同時感謝他人的幫忙。',
+        b: [{ t: '我本來就很厲害啊!', w: '說法有些誇耀,容易讓同學覺得疏離。' }, { t: '都是運氣好而已。', w: '過度貶低自己,也忽略了自己的努力。' }] },
+      { s: '小組會議時,你想請大家一起決定時間,但有人說不方便。你說:', g: '那我們找一個大家都方便的時間,你可以告訴我你的時間嗎?', t: '慷慨準則 × 一致準則:尋找共同方便的方案。',
+        b: [{ t: '就按照我的時間,你配合一下。', w: '只考慮自己,未顧及對方的負擔。' }, { t: '那就不用開會了。', w: '直接放棄,減少了協商的機會。' }] },
+      { s: '同學借了你的橡皮擦,忘了還。你想提醒他,可以說:', g: '嗨,我的橡皮擦可以還我嗎?我今天還需要用。', t: '得體準則:用清楚、具體的請求代替指責。',
+        b: [{ t: '你是小偷嗎?每次都不還!', w: '貼標籤式的指責,會讓對方防衛。' }, { t: '算了,反正很小。', w: '忍耐不說,之後的困擾會一直累積。' }] }
+    ]
+  },
+  high: {
+    name: '高年級', emoji: '🌳', goal: 10, spawn: 1100, good: 3000, bad: 2100,
+    note: '練習:多元觀點、群組修復、隱私與界線(SEL 負責任的決定 × 一致/謙遜/同情準則)',
+    items: [
+      { s: '小組作業還沒上傳,你想在群組提醒,又不想讓同學覺得被責備。你寫:', g: '我先確認一下,檔案好像還沒上傳。你那邊需要我幫忙整理嗎?', t: '得體準則 × 同情準則:用確認語氣取代指責,並提出具體協助。',
+        b: [{ t: '全組就你還沒交!', w: '公開指責,容易引發反感。' }, { t: '你到底在做什麼?', w: '語氣具攻擊性,缺乏理解。' }] },
+      { s: '班級出遊時,有人想去公園,有人想去圖書館。你提出:', g: '我喜歡公園,也理解你想看書。我們比較一下交通和時間,看看有沒有兩者都能兼顧的方案?', t: '多元觀點 × 一致準則:承認不同需求,找出可協商的方案。',
+        b: [{ t: '我們投票,少數服從多數。', w: '直接以多數決取代討論,可能忽略少數人的感受。' }, { t: '公園最好玩,就去公園。', w: '只考慮自己的偏好,缺乏對他人的考量。' }] },
+      { s: '朋友私下告訴你一件事,之後另一位同學來問你。你回應:', g: '這件事我不方便說,你可以直接問他本人,好嗎?', t: '負責任的決定 × 得體準則:保護他人隱私,把問題交回當事人。',
+        b: [{ t: '其實他之前跟我說過……', w: '洩露他人隱私,會傷害信任。' }, { t: '我也不知道,別問我。', w: '語氣冷漠,也沒有設定適當的界線。' }] },
+      { s: '你看到同學在群組中被誤會,想幫忙澄清。最恰當的做法是:', g: '我看到一些誤會,我們可以先私下問問當事人的說法,再一起想怎麼處理。', t: '社會覺察 × 負責任的決定:先確認事實,再尊重當事人。',
+        b: [{ t: '大家一起把他罵回去!', w: '可能擴大傷害,也會引發更多衝突。' }, { t: '跟我無關,我不想管。', w: '忽略他人處境,缺乏同理心。' }] },
+      { s: '你和朋友因為作業分工意見不合,想表達不同意,又想維持關係。你說:', g: '我對這個分工有些不同想法,我擔心我的時間不夠。我們可以再調整一下嗎?', t: '一致準則 × 慷慨準則:說明理由與限制,並留下協商空間。',
+        b: [{ t: '你的分工很不公平!', w: '直接下評價,容易讓對方防衛。' }, { t: '好吧,都隨你。', w: '勉強接受,沒有說出真實的限制。' }] },
+      { s: '小組討論時,同學一直沒有發言。你想邀請他參與,可以說:', g: '我們很想聽聽你的看法,你願意分享嗎?如果現在不方便也沒關係。', t: '社會覺察 × 同情準則:給予邀請與選擇權,不強迫對方表態。',
+        b: [{ t: '你怎麼都不講話?很沒有參與感耶。', w: '帶有責備,可能讓對方更不想開口。' }, { t: '你一定是不會,對吧?', w: '替對方下結論,缺乏尊重。' }] },
+      { s: '你的提案被否決,心裡有點失落。你想回應大家,最好說:', g: '這次沒有通過我有點失望,但我想聽聽大家的理由,下次可以怎麼改進?', t: '自我覺察 × 自我管理:誠實說出感受,並把焦點放在改進。',
+        b: [{ t: '你們根本不懂我的想法!', w: '指責他人,容易讓討論變成對立。' }, { t: '沒關係,我才不在乎。', w: '壓抑真實感受,也錯失了理解彼此的機會。' }] },
+      { s: '朋友在班上分享了一件很難過的事,你想表達關心。你說:', g: '謝謝你願意告訴我,你現在想聊聊,還是需要一點時間?', t: '同情準則:表達關心,也尊重對方的步調。',
+        b: [{ t: '我早就知道了,你不用太難過。', w: '替對方下結論,也淡化了對方的感受。' }, { t: '不要想太多啦,大家都一樣。', w: '比較與否定,讓對方感覺不被理解。' }] },
+      { s: '你發現自己在討論中說話太快,打斷了同學。你想補救,可以說:', g: '抱歉我剛才打斷你,你可以把剛才的想法再說完嗎?', t: '謙遜準則 × 得體準則:承認失誤,並把發言機會還給對方。',
+        b: [{ t: '我只是有點急,你太慢了啦。', w: '把責任推給對方,無法修復關係。' }, { t: '沒有啦,你剛剛說錯了。', w: '不承認失誤,還轉而糾正對方。' }] },
+      { s: '老師請你幫忙檢查同學的作業,你發現有錯誤。你想提醒他,可以說:', g: '我看到這題的算式可能有一點問題,我們一起再檢查一次好嗎?', t: '一致準則 × 讚譽準則:先找共識,用合作的語氣指出問題。',
+        b: [{ t: '這麼簡單都錯,你有認真寫嗎?', w: '語帶嘲諷,會打擊對方的信心。' }, { t: '不用看了,你自己改吧。', w: '推開對方,也沒有協助他學習。' }] }
+    ]
+  }
+};
+
+/* ===== 遊戲邏輯 ===== */
+let K = '', cfg = null, cur = null, queue = [], qi = 0, correct = 0, lives = 3, active = false, timers = [];
+const grid = $('grid'), moles = [];
+for (let i = 0; i < 9; i++) {
+  const h = document.createElement('div');
+  h.className = 'hole';
+  const m = document.createElement('button');
+  m.className = 'mole';
+  m.onclick = () => hit(m);
+  h.appendChild(m);
+  grid.appendChild(h);
+  moles.push(m);
+}
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+function later(fn, ms) { const t = setTimeout(fn, ms); timers.push(t); return t; }
+function every(fn, ms) { const t = setInterval(fn, ms); timers.push(t); return t; }
+function clearAll() { timers.forEach(t => { clearTimeout(t); clearInterval(t); }); timers = []; }
+function show(gameOn) { $('menu').classList.toggle('hidden', gameOn); $('game').classList.toggle('hidden', !gameOn); }
+function setFb(cls, html) { $('fb').className = 'fb ' + cls; $('fb').innerHTML = html; }
+function hud() {
+  $('cnt').textContent = correct + ' / ' + cfg.goal;
+  const l = Math.max(lives, 0);
+  $('hearts').textContent = '❤️'.repeat(l) + '🖤'.repeat(3 - l);
+  $('spLabel').textContent = SPEEDS[SP].name;
+}
+function startLevel(k) {
+  ac(); // 使用者點擊後才啟動音訊
+  K = k; cfg = LV[k]; correct = 0; lives = 3; qi = 0;
+  queue = shuffle([...cfg.items]);
+  $('overlay').classList.add('hidden');
+  $('lvlName').textContent = cfg.emoji + ' ' + cfg.name;
+  $('note').textContent = cfg.note;
+  show(true);
+  next();
+}
+function replay() { startLevel(K); }
+function backMenu() { clearAll(); active = false; moles.forEach(m => m.classList.remove('up')); $('overlay').classList.add('hidden'); show(false); }
+
+function pop(i, text, why, good, life) {
+  const m = moles[i];
+  m.textContent = text;
+  m.dataset.good = good ? '1' : '';
+  m.dataset.why = why;
+  m.className = 'mole up';
+  const tok = String(Math.random());
+  m.dataset.tok = tok;
+  sfxPop();
+  later(() => { if (m.dataset.tok === tok) m.classList.remove('up'); }, tm(life));
+}
+function next() {
+  clearAll();
+  moles.forEach(m => m.classList.remove('up'));
+  hud();
+  if (correct >= cfg.goal) return finish(true);
+  if (lives <= 0) return finish(false);
+  if (qi >= queue.length) { queue = shuffle([...cfg.items]); qi = 0; }
+  cur = queue[qi++];
+  $('scene').textContent = cur.s;
+  setFb('', '');
+  const pos = shuffle([0, 1, 2, 3, 4, 5, 6, 7, 8]);
+  pop(pos[0], cur.g, cur.t, true, cfg.good);
+  pop(pos[1], cur.b[0].t, cur.b[0].w, false, cfg.bad);
+  pop(pos[2], cur.b[1].t, cur.b[1].w, false, cfg.bad);
+  active = true;
+  every(extra, tm(cfg.spawn));
+  later(missed, tm(cfg.good));
+}
+function extra() {
+  if (!active) return;
+  const free = shuffle(moles.map((m, i) => i).filter(i => !moles[i].classList.contains('up')));
+  if (!free.length) return;
+  const b = cur.b[Math.floor(Math.random() * cur.b.length)];
+  pop(free[0], b.t, b.w, false, cfg.bad);
+}
+function missed() {
+  if (!active) return;
+  active = false;
+  lives--;
+  moles.forEach(m => { if (m.dataset.good === '1') m.classList.add('hit-good'); m.classList.remove('up'); });
+  sfxTimeout();
+  setFb('bad', '⏰ 時間到!正確的說法是:「' + cur.g + '」<br>' + cur.t);
+  hud();
+  later(() => { if (lives <= 0) finish(false); else next(); }, 2800);
+}
+function hit(m) {
+  if (!active || !m.classList.contains('up')) return;
+  if (m.dataset.good === '1') {
+    active = false;
+    correct++;
+    m.classList.add('hit-good');
+    moles.forEach(x => { if (x !== m) { x.classList.remove('up'); } });
+    sfxGood();
+    setFb('good', '✅ 很棒!' + cur.t + '<br>' + cur.w);
+    hud();
+    later(next, 2600);
+  } else {
+    lives--;
+    m.classList.add('hit-bad');
+    m.classList.remove('up');
+    sfxBad();
+    setFb('bad', '❌ 再想想:' + m.dataset.why);
+    hud();
+    if (lives <= 0) { active = false; clearAll(); later(() => finish(false), 1800); }
+  }
+}
+function finish(ok) {
+  clearAll();
+  active = false;
+  moles.forEach(m => m.classList.remove('up'));
+  const stars = lives >= 3 ? '⭐⭐⭐' : lives === 2 ? '⭐⭐' : '⭐';
+  ok ? sfxWin() : sfxLose();
+  $('resTitle').textContent = ok ? '🎉 通關成功!' : '😢 再挑戰一次';
+  $('resBody').innerHTML = ok
+    ? '你完成了 ' + cfg.goal + ' 題,剩餘 ' + Math.max(lives, 0) + ' 顆愛心 ' + stars + '<br>想一想:這一關最常用到的語用策略是什麼?'
+    : '這一關答對 ' + correct + ' / ' + cfg.goal + ' 題。記得:停、看、說、選,再試一次吧!';
+  $('overlay').classList.remove('hidden');
+}
+</script>
+</body>
+</html>
